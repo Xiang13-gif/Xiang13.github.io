@@ -1,17 +1,6 @@
-import {
-  ArrowRight,
-  BriefcaseBusiness,
-  Download,
-  FileCheck2,
-  Github,
-  Linkedin,
-  MapPin,
-  SearchCheck,
-  ShieldCheck,
-  TestTube2
-} from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, BriefcaseBusiness, Download, FileCheck2, Github, Linkedin, MapPin, SearchCheck, ShieldCheck, TestTube2 } from "lucide-react";
 
-import { ProjectCard } from "@/components/project-card";
 import { Button } from "@/components/ui/button";
 import { experiences } from "@/lib/data/experience";
 import { profile } from "@/lib/data/profile";
@@ -20,212 +9,133 @@ import { skillGroups } from "@/lib/data/skills";
 import { assetPath } from "@/lib/utils";
 
 const deliverySteps = [
-  {
-    icon: SearchCheck,
-    title: "Clarify",
-    text: "Separate the business objective, policy intent, user action, and decision owner."
-  },
-  {
-    icon: FileCheck2,
-    title: "Define",
-    text: "Specify workflow, rules, data, validations, exceptions, and acceptance criteria."
-  },
-  {
-    icon: TestTube2,
-    title: "Validate",
-    text: "Trace requirements into UAT, defects, retests, regression, and sign-off evidence."
-  },
-  {
-    icon: ShieldCheck,
-    title: "Control",
-    text: "Carry unresolved risk, release gates, and production verification into a clear decision."
-  }
+  { icon: SearchCheck, title: "Clarify the request", text: "Identify the business objective, affected users and decision owner." },
+  { icon: FileCheck2, title: "Specify the behaviour", text: "Define workflow, data, rules, exceptions and acceptance criteria." },
+  { icon: TestTube2, title: "Test the change", text: "Link each requirement to UAT, defects, retests and regression evidence." },
+  { icon: ShieldCheck, title: "Support release", text: "Make open risks, release gates and production checks visible before sign-off." }
+];
+
+const caseSummaries = [
+  "Connect the business rule, approval route and document output to the UAT evidence needed for a release decision.",
+  "See how I clarified loan-origination requirements, traced the affected journeys and supported UAT and release checks.",
+  "See how I clarified FX deal workflow and field behaviour, then helped test and verify the changes."
 ];
 
 export default function HomePage() {
+  const flagship = projects[0];
+  const flagshipHref = assetPath(`/projects/${flagship.slug}/`);
   return (
-    <>
-      <section className="border-b bg-card">
-        <div className="container py-10 sm:py-14">
-          <div className="max-w-5xl">
-            <span className="eyebrow">{profile.role}</span>
-            <h1 className="mt-5 text-4xl font-semibold leading-none sm:text-5xl">{profile.name}</h1>
-            <p className="mt-5 max-w-4xl text-2xl font-semibold leading-tight sm:text-3xl">
-              {profile.headline}
-            </p>
-            <p className="mt-5 max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg">
-              {profile.summary}
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button asChild size="lg" variant="primary">
-                <a href={assetPath("/projects/creditflow-ba-toolkit")}>
-                  View flagship case
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <a download href={assetPath(profile.resumeUrl)}>
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                  Resume PDF
-                </a>
-              </Button>
-              <Button asChild size="icon" variant="outline">
-                <a aria-label="Open LinkedIn profile" href={profile.linkedin} rel="noreferrer" target="_blank" title="LinkedIn">
-                  <Linkedin className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </Button>
-              <Button asChild size="icon" variant="outline">
-                <a aria-label="Open GitHub profile" href={profile.github} rel="noreferrer" target="_blank" title="GitHub">
-                  <Github className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </Button>
+    <div className="portfolio-home">
+      <section className="pf-hero" aria-labelledby="profile-name">
+        <div className="container pf-hero-grid">
+          <div>
+            <p className="pf-kicker">Credit operations <span aria-hidden="true">/</span> Banking systems</p>
+            <h1 id="profile-name">{profile.name}</h1>
+            <p className="pf-role">Banking Systems Business Analyst</p>
+            <p className="pf-intro">I turn credit and banking requirements into clear system rules, testable scenarios and evidence for release decisions.</p>
+            <div className="pf-hero-actions">
+              <a className="pf-cta focus-ring" href="#selected-work">Explore my work</a>
+              <a className="pf-cta pf-cta-secondary focus-ring" href={assetPath(profile.resumeUrl)} download>
+                <Download size={17} aria-hidden="true" /> Résumé PDF
+              </a>
             </div>
-            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-              <span className="inline-flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
-                {profile.location}
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
-                {profile.careerStatus}
-              </span>
+            <div className="pf-hero-meta">
+              <span><MapPin size={16} aria-hidden="true" /> {profile.location}</span>
+              <a href={profile.linkedin} rel="noreferrer" target="_blank" className="focus-ring"><Linkedin size={16} aria-hidden="true" /> LinkedIn</a>
+              <a href={profile.github} rel="noreferrer" target="_blank" className="focus-ring"><Github size={16} aria-hidden="true" /> GitHub</a>
             </div>
           </div>
 
-          <dl className="mt-10 grid border-y sm:grid-cols-2 lg:grid-cols-4">
-            {profile.proofPoints.map((point) => (
-              <div className="border-b py-5 last:border-b-0 sm:border-r sm:px-5 sm:first:pl-0 sm:[&:nth-child(2)]:border-r-0 lg:border-b-0 lg:[&:nth-child(2)]:border-r" key={point.label}>
-                <dt className="text-xs font-semibold uppercase text-muted-foreground">{point.label}</dt>
-                <dd className="mt-2 text-base font-semibold">{point.value}</dd>
-                <dd className="mt-1 text-xs leading-5 text-muted-foreground">{point.detail}</dd>
+          <a className="pf-window focus-ring" href={flagshipHref} aria-label="Read the CreditFlow BA Toolkit case study">
+            <div className="pf-window-bar">
+              <span>CreditFlow BA Toolkit</span>
+              <span>Demo · Mock data</span>
+            </div>
+            {flagship.image ? <Image className="pf-window-image" src={assetPath(flagship.image)} alt={flagship.imageAlt ?? "CreditFlow workspace"} width={1265} height={712} sizes="(min-width: 1024px) 510px, (min-width: 640px) 580px, 92vw" preload /> : null}
+            <div className="pf-window-caption"><span>Requirements, approvals & UAT in one workspace</span><ArrowUpRight size={17} aria-hidden="true" /></div>
+          </a>
+        </div>
+      </section>
+
+      <div className="pf-proof">
+        <dl className="container pf-proof-grid">
+          {profile.proofPoints.slice(0, 3).map((point) => (
+            <div key={point.label}>
+              <dt>{point.label}</dt>
+              <dd><strong>{point.value}</strong><span>{point.detail}</span></dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <section className="container pf-section" id="selected-work" aria-labelledby="featured-work">
+        <div className="pf-section-head">
+          <div><p className="pf-kicker">Portfolio</p><h2 id="featured-work">Selected work</h2></div>
+          <p>One interactive case built with mock data, alongside two anonymised examples from professional banking work.</p>
+        </div>
+        <div className="pf-work-grid">
+          {projects.map((project, index) => (
+            <article className={index === 0 ? "pf-work pf-feature" : "pf-work"} key={project.slug}>
+              <div>
+                <p className="pf-kicker">{index === 0 ? "Interactive portfolio project" : "Anonymised professional case"}</p>
+                <h3><a href={assetPath(`/projects/${project.slug}/`)} className="focus-ring">{project.title}</a></h3>
+                <p>{caseSummaries[index] ?? project.summary}</p>
+                <ul className="pf-tags" aria-label="Topics">{project.tags.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}</ul>
               </div>
-            ))}
-          </dl>
+              <div className="pf-links">
+                <a href={assetPath(`/projects/${project.slug}/`)} className="focus-ring">Read case study</a>
+                {project.live ? <a href={project.live} rel="noreferrer" target="_blank" className="focus-ring">Open live demo <span className="sr-only">(opens in new tab)</span></a> : null}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="section" aria-labelledby="featured-work">
-        <div className="container">
-          <div className="mb-8 max-w-3xl">
-            <span className="eyebrow">Selected evidence</span>
-            <h2 className="mt-4 text-3xl font-semibold" id="featured-work">Three complementary proof points for a Banking BA role.</h2>
-            <p className="mt-3 leading-7 text-muted-foreground">
-              The flagship project makes BA reasoning inspectable in public. The professional cases show my contribution, decision boundary, and transferable method without exposing client material.
-            </p>
+      <section className="pf-method" aria-labelledby="delivery-method">
+        <div className="container pf-section">
+          <div className="pf-section-head">
+            <div><p className="pf-kicker">Delivery method</p><h2 id="delivery-method">From requirements to release</h2></div>
+            <p>How I connect business intent to what gets built, tested and signed off.</p>
           </div>
-          <div className="grid gap-5 lg:grid-cols-2">
-            <div className="lg:row-span-2">
-              <ProjectCard featured project={projects[0]} />
-            </div>
-            {projects.slice(1).map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section border-y bg-card" aria-labelledby="delivery-method">
-        <div className="container">
-          <div className="max-w-3xl">
-            <span className="eyebrow">BA delivery method</span>
-            <h2 className="mt-4 text-3xl font-semibold" id="delivery-method">A clear line from request to release decision.</h2>
-            <p className="mt-3 leading-7 text-muted-foreground">{profile.positioning}</p>
-          </div>
-          <ol className="mt-8 grid border-y md:grid-cols-2 lg:grid-cols-4">
-            {deliverySteps.map((step, index) => (
-              <li className="border-b py-5 md:border-r md:px-5 md:[&:nth-child(2)]:border-r-0 lg:border-b-0 lg:[&:nth-child(2)]:border-r" key={step.title}>
-                <div className="flex items-center justify-between gap-3">
-                  <step.icon className="h-5 w-5 text-primary" aria-hidden="true" />
-                  <span className="text-xs font-semibold text-muted-foreground">0{index + 1}</span>
-                </div>
-                <h3 className="mt-4 font-semibold">{step.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">{step.text}</p>
-              </li>
-            ))}
+          <ol className="pf-step-grid">
+            {deliverySteps.map((step) => <li key={step.title}>
+              <step.icon size={21} aria-hidden="true" />
+              <h3>{step.title}</h3><p>{step.text}</p>
+            </li>)}
           </ol>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="skill-evidence">
-        <div className="container grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
-          <div>
-            <span className="eyebrow">Skill to evidence</span>
-            <h2 className="mt-4 text-3xl font-semibold" id="skill-evidence">Claims should lead somewhere verifiable.</h2>
-            <p className="mt-4 text-sm leading-7 text-muted-foreground">
-              Instead of a long keyword wall, each capability points to a case, artefact, test, or work-history summary.
-            </p>
-          </div>
-          <div className="divide-y border-y">
+      <section className="container pf-section pf-experience" aria-labelledby="experience-snapshot">
+        <div className="pf-section-head">
+          <div><p className="pf-kicker">Experience</p><h2 id="experience-snapshot">Banking delivery since 2019</h2></div>
+          <Button asChild variant="outline"><a href={assetPath("/experience/")}>Full experience</a></Button>
+        </div>
+        <ol className="pf-timeline">
+          {experiences.map((experience) => <li key={experience.title}>
+            <div><p className="pf-period">{experience.period}</p><p className="pf-company">{experience.company}</p></div>
+            <div><h3>{experience.title}</h3><p>{experience.summary}</p>
+              <ul className="pf-tags" aria-label="Domains">{experience.domains.map((domain) => <li key={domain}>{domain}</li>)}</ul>
+            </div>
+          </li>)}
+        </ol>
+        <details className="pf-evidence">
+          <summary>Skills and supporting evidence</summary>
+          <div className="pf-skill-grid">
             {skillGroups.map((group) => {
               const external = group.href.startsWith("http");
-              const content = (
-                <>
-                  <div>
-                    <h3 className="font-semibold">{group.title}</h3>
-                    <p className="mt-1 text-sm leading-6 text-muted-foreground">{group.description}</p>
-                    <p className="mt-2 text-xs font-medium text-primary">Evidence: {group.evidence}</p>
-                  </div>
-                  <ArrowRight className="h-4 w-4 flex-none text-primary" aria-hidden="true" />
-                </>
-              );
-              return external ? (
-                <a className="focus-ring grid gap-4 py-5 sm:grid-cols-[1fr_auto] sm:items-center" href={group.href} key={group.title} rel="noreferrer" target="_blank">
-                  {content}
-                </a>
-              ) : (
-                <a className="focus-ring grid gap-4 py-5 sm:grid-cols-[1fr_auto] sm:items-center" href={assetPath(group.href)} key={group.title}>
-                  {content}
-                </a>
-              );
+              return <a className="focus-ring" href={external ? group.href : assetPath(group.href)} key={group.title} {...(external ? {target: "_blank", rel: "noreferrer"} : {})}>
+                <strong>{group.title}</strong><span>{group.evidence}</span>
+              </a>;
             })}
           </div>
-        </div>
+        </details>
       </section>
 
-      <section className="section border-t bg-card" aria-labelledby="experience-snapshot">
-        <div className="container">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-3xl">
-              <span className="eyebrow">Experience snapshot</span>
-              <h2 className="mt-4 text-3xl font-semibold" id="experience-snapshot">Banking delivery experience since 2019.</h2>
-            </div>
-            <Button asChild variant="outline"><a href={assetPath("/experience")}>Full experience</a></Button>
-          </div>
-          <div className="mt-8 divide-y border-y">
-            {experiences.map((experience) => (
-              <article className="grid gap-3 py-6 md:grid-cols-[190px_1fr]" key={`${experience.title}-${experience.period}`}>
-                <div>
-                  <p className="text-sm font-semibold text-primary">{experience.period}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">{experience.company}</p>
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold">{experience.title}</h3>
-                  <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{experience.summary}</p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {experience.domains.map((domain) => (
-                      <span className="rounded-md border bg-background px-2.5 py-1 text-xs" key={domain}>{domain}</span>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
+      <section className="container pf-contact" aria-labelledby="contact-heading">
+        <div><p className="pf-kicker"><BriefcaseBusiness size={16} aria-hidden="true" /> Contact</p><h2 id="contact-heading">Let’s discuss banking systems work.</h2></div>
+        <Button asChild size="lg" variant="primary"><a href={assetPath("/contact/")}>Get in touch</a></Button>
       </section>
-
-      <section className="section" aria-labelledby="contact-heading">
-        <div className="container flex flex-col justify-between gap-6 border-l-4 border-accent bg-card px-6 py-8 sm:flex-row sm:items-center">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-2 text-primary">
-              <BriefcaseBusiness className="h-5 w-5" aria-hidden="true" />
-              <p className="text-xs font-semibold uppercase">Career conversations</p>
-            </div>
-            <h2 className="mt-3 text-2xl font-semibold" id="contact-heading">Banking BA, Credit Operations, and Financial IT roles.</h2>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">For opportunities or case-study discussion, email or LinkedIn is the best starting point.</p>
-          </div>
-          <Button asChild size="lg" variant="primary"><a href={assetPath("/contact")}>Contact Tan Ze Xiang</a></Button>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }

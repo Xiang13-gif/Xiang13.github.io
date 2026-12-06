@@ -6,8 +6,8 @@ import { profile } from "@/lib/data/profile";
 import { assetPath } from "@/lib/utils";
 
 const navItems = [
-  { href: "/experience", label: "Experience" },
   { href: "/projects", label: "Projects" },
+  { href: "/experience", label: "Experience" },
   { href: "/about", label: "About" },
   { href: "/resume", label: "Resume" }
 ];
