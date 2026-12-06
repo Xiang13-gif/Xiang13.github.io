@@ -26,6 +26,13 @@ An evidence-led personal portfolio for Credit Operations Business Analyst, Loan 
 
 CreditFlow live demo: [business-credit-system-enhancement-case-study](https://xiang13-gif.github.io/business-credit-system-enhancement-case-study/)
 
+## Where to start
+
+- [CreditFlow BA Toolkit](https://github.com/Xiang13-gif/business-credit-system-enhancement-case-study): follow a credit case through approval, UAT and release.
+- [Business Document Generation](https://github.com/Xiang13-gif/business-document-generation-automation): inspect why a memo can be generated but not yet approved.
+- [Banking Process Flow Diagrams](https://github.com/Xiang13-gif/business-process-flow-diagrams): review handoffs and decisions across representative banking processes.
+- [Projects & case studies](https://xiang13-gif.github.io/Xiang13.github.io/projects/): browse live demos and anonymised delivery examples from the same page.
+
 ## Portfolio Structure
 
 - `/` recruiter-first summary and strongest evidence

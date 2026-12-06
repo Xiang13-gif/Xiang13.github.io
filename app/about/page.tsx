@@ -35,7 +35,7 @@ export default function AboutPage() {
             <div className="mt-5 space-y-4 text-base leading-8 text-muted-foreground">
               <p>I work best where a banking process must be translated into precise workflow, rules, data, validation, evidence, and release behavior.</p>
               <p>My experience spans requirement analysis, functional clarification, UAT and regression, defect triage, root-cause investigation, document automation, production verification, and stakeholder coordination.</p>
-              <p>The technical work in this portfolio supports that identity. It demonstrates that I can reason about frontend, backend, API, data, and test behavior without presenting myself as a software architect.</p>
+              <p>For example, when a rule changes which documents are mandatory, I check the data it depends on, what happens when evidence is missing, and which scenarios must pass before release. The public demos show those decisions using mock data.</p>
             </div>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button asChild variant="primary"><a href={assetPath("/projects")}>Explore case studies</a></Button>
